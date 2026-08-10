@@ -1,4 +1,5 @@
 """Tier 2 edge ablation replicated across seeds.
+Course element: Model Optimization.
 
 A single run cannot rank the edge families. The spread across seeds is about
 0.021 on test MAE and the gaps between edge families are 0.015 to 0.041, so one

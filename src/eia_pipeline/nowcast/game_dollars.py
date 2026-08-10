@@ -1,4 +1,5 @@
 """Phase 4, the dollars bridge: presence effect to per-game taxable food-service dollars.
+Course element: Model/Pipeline Analysis and Discussion.
 
 The chain, and what each link is anchored to:
 

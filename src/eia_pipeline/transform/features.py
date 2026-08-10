@@ -1,4 +1,5 @@
 """Model-ready feature table: cell_hour joined to the hourly covariate spine.
+Course element: Model/Pipeline Design and Building.
 
 We take the covariates from gold/gnn_time_hour rather than rebuilding them out of silver. That table already carries weather, event flags, relative-hour and the train/val/test split, and reusing it means our splits are identical to the team's GNN work, so our numbers are directly comparable to theirs. It is a 26,280-row spine, so the join costs us nothing.
 

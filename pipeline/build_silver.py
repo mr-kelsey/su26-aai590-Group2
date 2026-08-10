@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """
+Course element: Data Cleaning.
+
 build_silver.py - build the SILVER layer (conformed, joined, analysis-grain
 tables) from the BRONZE layer (raw source pulls) for the Oracle Park ring
 event-study.

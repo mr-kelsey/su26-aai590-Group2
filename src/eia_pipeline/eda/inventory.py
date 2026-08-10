@@ -1,4 +1,5 @@
 """Inventory + profile the S3 medallion layers (bronze / silver / gold).
+Course element: Exploratory Data Analysis.
 
 Discovery-first EDA: enumerate every object under the top-level `bronze/ silver/ gold/`
 prefixes, then profile each Parquet table *in place* over `s3://` (schema, row count,

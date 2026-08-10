@@ -1,4 +1,5 @@
 """Edge sets for the Tier 2 spatiotemporal graph. Three families, ablated separately.
+Course element: Model/Pipeline Design and Building.
 
 Citywide, the hourly residual correlation between adjacent cells is about 0.11 at 250m, decaying to roughly 0.01 by 1km. That is a quarter of the 0.445 inside the dense 5km panel, and the gap tracks density rather than distance:
 

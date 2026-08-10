@@ -1,4 +1,5 @@
 """POI -> spatial unit assignment.
+Course element: Data Cleaning.
 
 We set the minimum number of POI's at 10 in determining our minimum quadrant size in breaking SF up into smaller unit blocks. Additionally, we measured the spatial correlation to determine the best distribution of cells.
 

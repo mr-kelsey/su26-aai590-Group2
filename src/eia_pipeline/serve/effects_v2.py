@@ -43,7 +43,7 @@ its activity-weighted aggregate reproduces that DiD exactly (see band_shifts).
 So the smooth curve is a within-band interpolation of the measured result
 rather than a competing estimate of it.
 
-FOUR HONESTY RULES:
+FOUR RULES:
 
   - Estimate on 2023-2024 only. 2025 reads far hotter near the ballpark because
     the device panel thins, not because the economy changed.

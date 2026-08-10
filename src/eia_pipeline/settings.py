@@ -1,5 +1,5 @@
 """Environment-driven configuration. NO secrets or environment-specific values live
-in code — everything comes from env vars (see .env.example). Fill a local .env
+in code; everything comes from env vars (see .env.example). Fill a local .env
 (gitignored) or use AWS Secrets Manager. `settings.summary()` prints what's set
 without printing secret VALUES.
 """
@@ -47,7 +47,7 @@ class Settings:
 
     def s3_uri(self, *parts: str) -> str:
         if not self.s3_bucket:
-            raise RuntimeError("S3_BUCKET not set — see .env.example")
+            raise RuntimeError("S3_BUCKET not set; see .env.example")
         key = "/".join([self.s3_prefix, *parts]).strip("/")
         return f"s3://{self.s3_bucket}/{key}"
 
@@ -74,7 +74,7 @@ class Settings:
                     "seatgeek": self.seatgeek_client_id,
                 }.items()
             ),
-            "  (build-now sources — eSMR, Open-Meteo, BART, CDTFA, OI, TOT — need NONE of the above)",
+            "  (build-now sources: eSMR, Open-Meteo, BART, CDTFA, OI, TOT; these need NONE of the above)",
         ]
         return "\n".join(lines)
 

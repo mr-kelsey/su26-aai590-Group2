@@ -1,6 +1,6 @@
-# Task 02 findings — first swing at CROWDS → DOLLARS (spending velocity)
+# Task 02 findings: first swing at CROWDS → DOLLARS (spending velocity)
 
-**Status: first calibrated crowd→dollar link, with honest bounds.** This is doctrine
+**Status: first calibrated crowd→dollar link, with stated bounds.** This is doctrine
 rung 2 (velocity as a regression coefficient; docs/02), not a settled number.
 
 ## The chain
@@ -12,11 +12,11 @@ velocity = attendance coefficient in %-space  →  × $/day base  →  dollars
 ```
 
 ## What was built
-- `ingest/oi_tracker.py` — OI Affinity SF-county daily spend index (keyless, cached).
-- `calibrate/spend_velocity.py` — `calibrate_velocity()` (regress spend on attendance +
+- `ingest/oi_tracker.py`: OI Affinity SF-county daily spend index (keyless, cached).
+- `calibrate/spend_velocity.py`: `calibrate_velocity()` (regress spend on attendance +
   calendar controls) and `dollarize()` (%-lift × explicit $/day base → dollars).
 
-## Result — the calibrated velocity
+## Result: the calibrated velocity
 Regression `spend_idx ~ attendance(/10k) + C(dow) + C(month) + C(year)`, SF county,
 2021 + early-2022 (the daily-OI overlap; 875 days, 105 game days):
 
@@ -31,9 +31,9 @@ Regression `spend_idx ~ attendance(/10k) + C(dow) + C(month) + C(year)`, SF coun
 COVID capacity limits (attendance ranged 3.7k–41k) actually help: they vary the "dose"
 and pin down the slope.
 
-## Result — dollarized (ILLUSTRATIVE, biased high)
-`dollarize()` needs an absolute SF daily card-spend base (CDTFA's job — not yet wired, so
-these use a sensitivity band, clearly provisional):
+## Result: dollarized (ILLUSTRATIVE, biased high)
+`dollarize()` needs an absolute SF daily card-spend base (CDTFA's job, not yet wired), so
+these use a sensitivity band, clearly provisional:
 
 | SF daily-spend base | event-day lift | $ / attendee |
 |---|---|---|
@@ -41,24 +41,24 @@ these use a sensitivity band, clearly provisional):
 | $100M/day | ~$2.7M | ~$116 |
 | $125M/day | ~$3.4M | ~$145 |
 
-## Read this honestly
+## How to read this
 - **The %-lift is real and calibrated; the dollar figures are an order-of-magnitude
   envelope, biased HIGH.** $87–145/attendee sits above the ~$30–70 direct in-market spend
-  that event economic-impact studies typically find — the gap is confounding: at
+  that event economic-impact studies typically find. The gap is confounding: at
   county-TOTAL grain, game days still coincide with other busy days beyond the day-of-week/
   month/year controls. This is the "spiky target on a smooth aggregate" problem docs/02
   warns about.
-- Daily OI ends ~2022-06 → this is a COVID-era estimate; re-check when finer/newer data
+- Daily OI ends ~2022-06, so this is a COVID-era estimate; re-check when finer/newer data
   is wired.
 
 ## What turns this from an envelope into a trustworthy number
-1. **Wire a real CDTFA $ base** (absolute SF food-services taxable sales) — replaces the
+1. **Wire a real CDTFA $ base** (absolute SF food-services taxable sales); this replaces the
    illustrative band; see registry note on the CDTFA data-portal spreadsheet.
 2. **Tighten geography / anchor by category** (near-ballpark, dining) to cut confounding.
-3. **Scale the panel** — pool across venues/events (docs/02: panel dimension substitutes
+3. **Scale the panel**: pool across venues/events (docs/02: panel dimension substitutes
    for the short time dimension).
-4. **Climb the ladder** — Chow-Lin reconciliation (sum-to-quarterly), then MIDAS, then
-   DynamicFactorMQ fusion of BART + Muni + this anchor. (Muni since scrapped — see D12; BART-only.)
+4. **Climb the ladder**: Chow-Lin reconciliation (sum-to-quarterly), then MIDAS, then
+   DynamicFactorMQ fusion of BART + Muni + this anchor. (Muni since scrapped, see D12; BART-only.)
 
 ## Reproduce
 ```python

@@ -1,7 +1,7 @@
 # EIA Daily Nowcast Pipeline
 
 Estimating the **daily economic impact of social events** across California by
-fusing high-frequency presence proxies against slow dollar anchors — i.e.
+fusing high-frequency presence proxies against slow dollar anchors, i.e.
 **nowcasting** daily spend that no source measures directly.
 
 This repo is the data-pipeline layer of the AAI-590 capstone. It is designed to be
@@ -36,4 +36,4 @@ See `docs/02_modeling_and_nowcasting.md`.
 ## Non-negotiables
 - Config over hardcoding; secrets are pointers, never values.
 - Only ingest sources listed in `config/sources.yaml`; respect every license.
-- Every proxy carries an explicit, calibrated conversion factor — never assumed.
+- Every proxy carries an explicit, calibrated conversion factor, never an assumed one.

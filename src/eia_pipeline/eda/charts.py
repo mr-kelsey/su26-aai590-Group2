@@ -528,7 +528,7 @@ def edge_ablation_seeds() -> Path:
     Three seeds per edge arm. The spread within an arm is wider than the gap between arms,
     so the edge type is not identifiable at this sample size, and any single-seed ranking
     of them is noise. That includes the ranking our earlier tables quoted. This is the
-    honest version of the edge-ablation table, and it is why we report Tier 2 as not
+    seed-aware version of the edge-ablation table, and it is why we report Tier 2 as not
     beating Tier 1 rather than as a tuning problem.
     """
     seeds = json.loads((DATA / "bronze_sf" / "tier2_ablation_seeds.json").read_text())
@@ -651,7 +651,7 @@ def target_distribution() -> Path:
     Raw person-hours is unusable. 27.5% of it is zero and the top thousandth sits two
     orders of magnitude above the median. log1p takes skew from 6.2 to near zero. The zero
     spike does not go away. It becomes a spike at exactly 0 rather than one smeared across
-    the bottom of a four-decade range, and that is the honest picture, because those zeros
+    the bottom of a four-decade range, and that is the accurate picture, because those zeros
     are mostly "nothing observed here this hour" on a dense spine rather than measured
     absence of activity.
     """

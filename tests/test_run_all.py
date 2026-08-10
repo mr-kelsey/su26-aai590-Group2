@@ -5,7 +5,7 @@ from eia_pipeline import run_all
 
 
 def test_land_table_writes_gold_parquet_locally(tmp_path, monkeypatch):
-    # `settings` is a frozen dataclass — don't mutate its attrs. Swap the whole `settings`
+    # `settings` is a frozen dataclass; don't mutate its attrs. Swap the whole `settings`
     # object that `io` references for a lightweight stand-in pointing data_dir at tmp_path.
     from eia_pipeline import io as io_mod
     monkeypatch.setattr(io_mod, "settings", types.SimpleNamespace(data_dir=tmp_path))

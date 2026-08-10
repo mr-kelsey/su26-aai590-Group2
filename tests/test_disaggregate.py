@@ -1,4 +1,4 @@
-"""Deterministic tests for temporal disaggregation — the sum-back property (no network)."""
+"""Deterministic tests for temporal disaggregation: the sum-back property (no network)."""
 import numpy as np
 
 from eia_pipeline.nowcast.disaggregate import build_agg_matrix, chow_lin, denton_proportional

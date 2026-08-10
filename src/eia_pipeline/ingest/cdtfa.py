@@ -1,13 +1,13 @@
-"""CDTFA "Taxable Sales in California" — the business-location dollar anchor (build-now).
+"""CDTFA "Taxable Sales in California", the business-location dollar anchor (build-now).
 Source: CDTFA Open Data Portal, https://www.cdtfa.ca.gov/dataportal/
         machine-readable OData API: https://cdtfa.ca.gov/dataportal/api/odata/
         (note: host redirects www -> apex; hit the apex host directly)
 
-This is the absolute-$ settlement anchor (dollar LEVEL) — sales-tax point-of-sale
+This is the absolute-$ settlement anchor (dollar LEVEL): sales-tax point-of-sale
 ("taxable transactions"), so it is a BUSINESS-LOCATION basis, quarterly. It is NOT the
 primary target; it calibrates OI's %-lift into dollars (see calibrate/spend_velocity.py).
 
-Endpoint used here: `Taxable_Sales_Counties` — county x quarter x BusinessType, with
+Endpoint used here: `Taxable_Sales_Counties`: county x quarter x BusinessType, with
 `TaxableTransactions` in whole US dollars. The BusinessGroupCode taxonomy is:
     C01 Motor Vehicle & Parts   C02 Home Furnishings & Appliance
     C03 Building Material/Garden C04 Food & Beverage Stores (grocery)
@@ -21,7 +21,7 @@ consolidated city-county, so the county row IS the city.
 
 CAVEATS (verified 2026-07-01):
   - Grain is COUNTY-quarter. The sibling `Taxable_Sales_by_City` endpoint exists but only
-    exposes Retail+Food-Services COMBINED and a grand Total per city — it does NOT isolate
+    exposes Retail+Food-Services COMBINED and a grand Total per city; it does NOT isolate
     Food Services, so it is useless as the C08 anchor. Counties endpoint is strictly better.
   - Coverage for SAN FRANCISCO C08: contiguous 2015 Q1 .. 2025 Q4, no gaps, no suppression.
   - Lag ~2 quarters (2025 Q4 was live on 2026-07-01). Older records can be revised.

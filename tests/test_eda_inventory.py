@@ -1,4 +1,4 @@
-"""Tests for the medallion EDA inventory/profile — pure pieces + DuckDB profiling
+"""Tests for the medallion EDA inventory/profile: pure pieces + DuckDB profiling
 against a local Parquet fixture (no live S3)."""
 from __future__ import annotations
 

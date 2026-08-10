@@ -1,4 +1,9 @@
-# Task 01 — First slice: wastewater flow residual for one facility + one event
+# Task 01: First slice: wastewater flow residual for one facility + one event
+
+> **Status:** this spec is the original zero-credential plan. The executed Task 01
+> pivoted to the BART/Oracle Park arrival study instead (see `tasks/01_findings.md`),
+> and the wastewater ingest modules were retired without being built.
+
 
 **Goal:** prove the ingest → land → query → residual loop end-to-end, with **zero
 credentials**, and see whether a weather-adjusted flow residual actually moves on a
@@ -9,7 +14,7 @@ known event day. This is the smallest thing that exercises the whole spine.
   No keys, no approvals.
 - Has a visible pass/fail (does the residual move on event day?).
 - Establishes the patterns everything else reuses: env-driven config, Parquet landing,
-  DuckDB query, native-unit storage, honest caveats.
+  DuckDB query, native-unit storage, stated caveats.
 
 ## Steps
 1. **Pick the case.** Choose one Tier-3 city with a large, dateable, multi-day event
@@ -28,7 +33,7 @@ known event day. This is the smallest thing that exercises the whole spine.
    Keep the **residual** (flow above weather-predicted).
 6. **Check** in DuckDB: does the residual spike on the event day (and day+1, given
    sewer travel-time lag)? Difference event-day residual vs comparable non-event days
-   at the same facility. Report the number honestly — a null result is a valid finding.
+   at the same facility. Report the number as it comes out; a null result is a valid finding.
 
 ## Pass criteria
 - Two ingesters return tidy DataFrames in native units, landed as Parquet.
@@ -37,10 +42,10 @@ known event day. This is the smallest thing that exercises the whole spine.
   with its uncertainty. (We are testing the *method*, not hoping for a big number.)
 
 ## Do NOT
-- Do not convert flow to people yet (that's a later calibration step — persons-per-
+- Do not convert flow to people yet (that's a later calibration step: persons-per-
   contribution factor fit against known attendance).
 - Do not add other sources until this loop is green.
-- Do not hardcode the facility/coords — put them in config or a small run script arg.
+- Do not hardcode the facility/coords; put them in config or a small run script arg.
 
 ## Alternative first task (equally clean, also keyless)
 **BART hourly-OD pull for one Bay Area venue** (`bart_hourly_od`): download one year's

@@ -2,7 +2,7 @@
 
 **DONE 2026-08-06, TWO MODELS.** The site calls both tiers behind SageMaker. This
 file is the record of how they are wired, not a to-do list. History and rationale:
-`docs/superpowers/specs/2026-08-04-oracle-ripple-revamp-design.md`.
+the oracle-ripple design notes (local working files).
 
 ## What is wired
 
@@ -55,7 +55,7 @@ composed result, so the adapter only renames and validates.
 6. **Simulator fate.** KEPT, config-gated, no automatic runtime fallback. The
    simulator speaks visits at a 410%-anchored core band and the live model speaks
    visitor-hours at roughly 50%, so a silent fallback would change both the unit
-   and the magnitude under an unchanged layout. A 503 is more honest;
+   and the magnitude under an unchanged layout. A 503 is the safer response;
    `ORACLE_FORCE_SIMULATED=1` is the deliberate manual override.
 
 ## Error taxonomy
@@ -88,11 +88,11 @@ from the packaged handlers, not hand-written. Re-record them after any change to
 a handler or its artifacts:
 
 ```bash
-cd /Users/Steve3/Projects/personal/capstone/su26-aai590-group2 && uv run python -m eia_pipeline.serve.smoke --write-fixtures website/src/lib/models/__tests__/fixtures
+uv run python -m eia_pipeline.serve.smoke --write-fixtures website/src/lib/models/__tests__/fixtures
 ```
 
 ```bash
-cd /Users/Steve3/Projects/personal/capstone/su26-aai590-group2 && uv run python -m eia_pipeline.serve.smoke --model oracle-ripple-stgnn --write-fixtures website/src/lib/models/__tests__/fixtures
+uv run python -m eia_pipeline.serve.smoke --model oracle-ripple-stgnn --write-fixtures website/src/lib/models/__tests__/fixtures
 ```
 
 ## Verifying without a deployed endpoint

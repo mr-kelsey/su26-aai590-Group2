@@ -3,8 +3,8 @@ import type { RippleResult } from '../../lib/models/types';
 type MeasureId = RippleResult['measure']['id'];
 
 /* The UI must render whichever unit the result declares. It previously hardcoded
-   "visits", which was fine while only the simulator existed and becomes a lie the
-   moment the live model answers in visitor-hours.
+   "visits", which stops being correct once the live model answers in
+   visitor-hours instead.
 
    The COPY lives here rather than in the payload on purpose. `measure` crosses
    the network from SageMaker, and endpoint output is data, not trusted UI text;

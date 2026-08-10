@@ -7,7 +7,7 @@ regressing an anchor's spend on presence at the anchor's grain. Here:
 The attendance coefficient is velocity IN PERCENT-SPACE (% of county spend per fan).
 Multiplying by an absolute $/day base (CDTFA's job) turns it into dollars.
 
-HONESTY (this is a first swing, not a settled number):
+Caveats (a first swing, not a settled number):
   - County-TOTAL spend is a smooth aggregate; one game is a spike on it. The estimate
     is real and significant but still carries confounding (game days co-occurring with
     other busy days beyond the day-of-week/month/year controls). Treat dollar figures as
@@ -69,7 +69,7 @@ def dollarize(
     """Convert the calibrated %-lift into dollars for a game of `attendance` fans.
 
     `sf_daily_spend_base_usd` is the absolute SF-wide daily card-spend level the OI index
-    is a deviation OF — it MUST be supplied (sourced from CDTFA/BEA), never assumed here.
+    is a deviation OF; it MUST be supplied (sourced from CDTFA/BEA), never assumed here.
     Returns event-day lift $ and $/attendee. These inherit the first-swing caveats above.
     """
     lift_frac = (pp_per_10k / 100) * (attendance / 10000)   # fractional lift for this crowd

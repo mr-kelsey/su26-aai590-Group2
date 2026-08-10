@@ -1,6 +1,6 @@
 # Data-source registry. One entry per source.
 # status: build-now (free+keyless) | key-needed (free account/token) | paid-inquire
-# The pipeline should build the `build-now` sources first — no credentials required.
+# The pipeline should build the `build-now` sources first; no credentials required.
 # If you add a source, add it HERE (with license + status) before writing an ingester.
 
 sources:
@@ -18,16 +18,16 @@ sources:
     license: public
     status: build-now
     notes: >-
-      The settlement anchor (absolute $, the dollar LEVEL). NOT the primary target —
+      The settlement anchor (absolute $, the dollar LEVEL). NOT the primary target,
       calibration only. VERIFIED 2026-07-01: absolute taxable-sales $ are NOT on data.ca.gov
       CKAN (rates/boundaries only) and there is NO data.cdtfa.ca.gov Socrata. The real
-      machine-readable path is the CDTFA data-portal OData API — use the apex host
+      machine-readable path is the CDTFA data-portal OData API; use the apex host
       cdtfa.ca.gov (www 301-redirects). Filter County eq 'SAN FRANCISCO' and
       BusinessGroupCode eq 'C08' for the Food Services & Drinking Places line in whole USD
       (field TaxableTransactions). Food services IS isolable at COUNTY grain. NOTE on city
       grain (verified 2026-07-01): the `Taxable_Sales_by_City` set only gives Retail+Food
       COMBINED + a grand total (cannot serve as C08), BUT the separate `Taxable_Sales_Cities`
-      set DOES carry BusinessGroupCode incl. C08 at CITY grain — useful for sub-county
+      set DOES carry BusinessGroupCode incl. C08 at CITY grain, useful for sub-county
       anchors in multi-city counties (e.g. Oakland within Alameda). SF is a consolidated
       city-county (county row == city, so city grain adds nothing finer for SF specifically).
       SF C08 is contiguous 2015 Q1..2025 Q4, no gaps, no suppression. Rows carry a DisclosureFlag that
@@ -113,7 +113,7 @@ sources:
     notes: Isolated-lot, daytime, recurring venues ONLY. Cannot count individual cars.
 
   - id: foot_traffic_advan
-    measures: CBG/POI visit patterns (on-site activity) — DEMOTED
+    measures: CBG/POI visit patterns (on-site activity), DEMOTED
     phase: onsite
     grain: CBG/POI
     cadence: monthly
@@ -211,7 +211,7 @@ sources:
       venue Oracle Park). Provides exact local first-pitch time (convert gameDate UTC ->
       America/Los_Angeles) needed to align with BART's local-time OD. Attendance is
       available per game via the boxscore endpoint (for later calibration). NOT
-      Sports-Reference (which is ToS-restricted per CLAUDE.md) — this is MLB's own API.
+      Sports-Reference, which is ToS-restricted; this is MLB's own API.
 
   - id: datasf_street_closures
     measures: Permitted temporary street closures -> street fairs/festivals/races near venue
@@ -229,7 +229,7 @@ sources:
       from Oracle Park. CAVEAT (verified 2026-07-07): CURRENT+FORWARD only (min start
       ~2025-12), NO historical backfill. So it is (a) a forward-capture
       / prediction source and (b) a DISCOVERY tool for which recurring fairs sit near the
-      park. Historical fair-days (2016-2025) are backfilled as recurring fixtures instead —
+      park. Historical fair-days (2016-2025) are backfilled as recurring fixtures instead;
       see data/raw/street_fairs/street_fairs_near_oracle.csv (dates web-verified per year,
       incl. COVID cancellations) feeding transform/event_calendar.py.
 
@@ -241,7 +241,7 @@ sources:
     endpoint: s3://${S3_BUCKET}/bronze/advan_weekly_patterns/  # team capstone bucket; matches ingest.advan_bronze.bronze_patterns()
     auth: aws (SageMaker execution role reads; lucas IAM user cannot GetObject directly)
     format: parquet (snappy)
-    license: licensed (Advan via capstone subscription — NOT scraped, NOT a broker; D9-clean)
+    license: licensed (Advan via capstone subscription; NOT scraped, NOT a broker; D9-clean)
     status: have-now
     notes: >-
       Reverses D2 (see D10): the on-site presence layer. 2020-01..2026-05. Oracle Park 1km
@@ -262,6 +262,6 @@ sources:
     status: contingent-eval
     notes: >-
       NOT an anchor we build on (see docs/01, docs/02). If entitlement lands, it is the
-      held-out DAILY-grain validation of the temporal disaggregation — the one source that
+      held-out DAILY-grain validation of the temporal disaggregation, the one source that
       checks the Chow-Lin/Denton daily SHAPE, not just the quarterly sum we already
       reconcile to. May not arrive in time; nothing depends on it.

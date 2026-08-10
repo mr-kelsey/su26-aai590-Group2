@@ -4,7 +4,7 @@ Run inside SageMaker Studio (instance role provides S3 access):
     python -m eia_pipeline.run_all --to-s3        # land to local + S3
     python -m eia_pipeline.run_all                 # local only (dev/dry-run)
 
-BART-derived tables are seeded to S3 manually (dead host, D11) — not built here.
+BART-derived tables are seeded to S3 manually (dead host, D11), not built here.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def land_table(name: str, df: pl.DataFrame, to_s3: bool) -> str:
 
 
 def build_cdtfa() -> pl.DataFrame:
-    """SF food-services (C08) quarterly taxable sales — the dollar anchor."""
+    """SF food-services (C08) quarterly taxable sales, the dollar anchor."""
     return cdtfa.fetch_food_services()
 
 

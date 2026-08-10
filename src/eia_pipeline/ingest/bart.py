@@ -8,7 +8,7 @@ Per-year file `date-hour-soo-dest-YYYY.csv.gz` is a HEADERLESS CSV with columns:
 
 For a venue: filter destination = venue station -> arrivals; origin = venue station ->
 departures. Mode share is venue-dominated at door-served stations (COLS) and weak/
-transfer-only at dense downtown stations (EMBR for Oracle Park) — treat accordingly.
+transfer-only at dense downtown stations (EMBR for Oracle Park); treat accordingly.
 Station codes are translated via the BART GTFS feed (keyless).
 """
 from __future__ import annotations

@@ -27,14 +27,14 @@ Notes:
 - Keep signals in **native units**; conversion factors (persons/vehicle, mode share,
   gallons/person, dollars/person-hour) live in `calibrate/`, never baked into ingest.
 - Presence signals resolve at hour/day; anchors at week/quarter/year. The nowcast
-  layer reconciles frequencies — do not pre-aggregate anchors down or interpolate
+  layer reconciles frequencies; do not pre-aggregate anchors down or interpolate
   presence up during ingest.
 - Missing signals for a venue are **absent rows**, not zeros. Coverage varies by event
   (D8/coverage note in strategy). The DFM/state-space layer handles missingness.
 
 ## Table: `venue_crosswalk`  (see `venue_crosswalk.csv`)
 The connective tissue. Maps a venue to every geography each source keys on. This is the
-hidden hard part — build it carefully; most join bugs will originate here.
+hidden hard part. Build it carefully; most join bugs will originate here.
 
 Columns: `venue_id, venue_name, city, county_fips, cdtfa_city, lat, lon,
 sewershed_plant_id, nearest_bart_station, pems_vds_ids, event_types, notes`.

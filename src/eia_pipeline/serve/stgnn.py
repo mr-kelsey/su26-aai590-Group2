@@ -11,7 +11,7 @@ counterfactual source differs. Three design decisions worth restating:
    multi-GB base image), no 48-hour-window tensors shipped, and the same
    fail-at-startup golden-fixture story via an index fixture.
 
-2. THE MODEL IS THE TRAIN-SPLIT CHECKPOINT, honestly disclosed. The served GBM
+2. THE MODEL IS THE TRAIN-SPLIT CHECKPOINT, disclosed as such. The served GBM
    is refit on all splits; the STGNN has no such refit (its published numbers
    are train-split checkpoints), so we serve the same thing we measured. 2025
    is therefore extrapolation for this arm in a way it is not for the GBM.
@@ -447,7 +447,7 @@ def build_artifacts() -> Path:
         "model_family": "stgnn",
         "edge_key": ckpt["edge_key"],
         "seed": ckpt["seed"],
-        # date 0 has no convolution context and is rejected, so the honest
+        # date 0 has no convolution context and is rejected, so the
         # window starts one day after the GBM's
         "serve_window": [str(_date.fromisoformat(gbm_man["serve_window"][0])
                              .replace(day=3)), gbm_man["serve_window"][1]],

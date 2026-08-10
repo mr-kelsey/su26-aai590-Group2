@@ -4,8 +4,8 @@ This is the first *velocity*-style calibration for the Oracle Park corpus venue:
 turns a presence proxy (net BART arrivals at EMBR in the pre-game window) into a
 capture rate against a trusted count (MLB gate attendance).
 
-Honest framing: EMBR is a transfer mode in a dense downtown, so the capture rate is a
-few percent — this quantifies exactly *how partial* the BART proxy is, which is the
+Framing: EMBR is a transfer mode in a dense downtown, so the capture rate is a
+few percent. This quantifies exactly *how partial* the BART proxy is, which is the
 number the nowcast needs.
 Attendance comes from the MLB Stats API (keyless), joined on local game date.
 """

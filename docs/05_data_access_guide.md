@@ -130,7 +130,7 @@ trip their abuse detection.
   not an API key (credentials in §2). Data via the Data Clearinghouse: bulk
   per-district text files (station 5-min / hourly / daily + VDS metadata).
   District 4 = Bay Area (~4,600 detectors).
-- **Use:** not yet wired; will land as `src/eia_pipeline/ingest/pems.py` reading
+- **Use:** not yet wired; will land as a PeMS ingester (not yet written) reading
   `settings.pems_username` / `settings.pems_password`.
 - **Limits/quirks:** counts **vehicles, not people** (needs a calibrated
   persons/vehicle factor like every proxy); clearinghouse files are large — pull per
@@ -143,8 +143,8 @@ trip their abuse detection.
 
 | Source | Role | Access | Status |
 |---|---|---|---|
-| **Open-Meteo archive** | weather controls (precip, soil moisture, ET, temp) for confounders + wastewater residual | keyless: `GET https://archive-api.open-meteo.com/v1/archive` (`latitude, longitude, start_date, end_date, daily=, hourly=, timezone`); ERA5-Land ~9km, 1950–present | stub `ingest/openmeteo.py`. ≤10k calls/day free non-commercial; CC-BY-4.0 |
-| **CA eSMR wastewater** | presence proxy: treatment-plant flow residual | keyless: data.ca.gov CKAN ("Water Quality – Effluent – eSMR"), DataStore SQL API or bulk files; filter `parameter=flow` + venue-sewershed facility | stub `ingest/esmr.py`. Daily at best (permit-dependent); weather dominates — needs Open-Meteo controls |
+| **Open-Meteo archive** | weather controls (precip, soil moisture, ET, temp) for confounders + wastewater residual | keyless: `GET https://archive-api.open-meteo.com/v1/archive` (`latitude, longitude, start_date, end_date, daily=, hourly=, timezone`); ERA5-Land ~9km, 1950–present | not built (retired direction). ≤10k calls/day free non-commercial; CC-BY-4.0 |
+| **CA eSMR wastewater** | presence proxy: treatment-plant flow residual | keyless: data.ca.gov CKAN ("Water Quality – Effluent – eSMR"), DataStore SQL API or bulk files; filter `parameter=flow` + venue-sewershed facility | not built (retired direction). Daily at best (permit-dependent); weather dominates — needs Open-Meteo controls |
 | **TOT lodging tax** | annual lodging dollar anchor | keyless CSV (CKAN): data.ca.gov "City TOT FY2017–2024" | backlog; too coarse for event grain, later category anchor |
 | **Wikipedia pageviews** | pre-event attention/anticipation | keyless REST: `https://wikimedia.org/api/rest_v1/` Pageviews API | backlog |
 | **Census ACS** | demographic denominators | free API key: `https://api.census.gov/data` | backlog; key not yet registered |

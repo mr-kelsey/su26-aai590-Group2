@@ -8,7 +8,7 @@ anonymizes some POIs to their category name ("Full-Service Restaurants"), so
 address search and the map-click pin are the universal fallbacks.
 
 Run:
-  cd /Users/Steve3/Projects/hyperfocus/venue-economics && \
+  cd website && \
   /Users/Steve3/Projects/personal/capstone/notebooks/.venv/bin/python scripts/build-poi-index.py
 """
 import json
@@ -19,7 +19,7 @@ import duckdb
 
 ADVAN_GLOB = os.environ.get(
     "ADVAN_GLOB",
-    "/Users/Steve3/Projects/personal/capstone/S3/advan_weekly_patterns/*.parquet",
+    "S3/advan_weekly_patterns/*.parquet",
 )
 HERE = Path(__file__).resolve().parents[1]
 OUT = HERE / "src" / "data" / "pois.json"

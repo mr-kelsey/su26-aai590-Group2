@@ -103,7 +103,7 @@ describe('parseResponse', () => {
 
   it('carries per-band significance so a suppressed band stays legible', () => {
     /* The effect layer ships a band as EXACT ZERO when its bootstrap CI spans
-       zero (effects_v2.py honesty rule). In the STGNN arm that fires for
+       zero (the CI-suppression rule in effects_v2.py). In the STGNN arm that fires for
        1-2.5km while 2.5-5km stays positive, and without this flag the UI
        renders "not distinguishable from zero" identically to "zero effect",
        which got reported as a prediction bug. */

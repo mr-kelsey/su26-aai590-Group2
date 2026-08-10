@@ -1,10 +1,10 @@
-# 06 — AWS SageMaker Studio Runbook (round 1: land gold to S3)
+# 06. AWS SageMaker Studio Runbook (round 1: land gold to S3)
 
 Runs the gold layer from inside a Studio instance using its execution role. The
-boto3-from-laptop path is not reliable here (see 05 §6 / CLAUDE.md) — run these steps
+boto3-from-laptop path is not reliable here (see 05 §6); run these steps
 **inside Studio**.
 
-## 0. One-time seed (irreplaceable BART artifacts — dead host, D11)
+## 0. One-time seed (irreplaceable BART artifacts; dead host, D11)
 Upload these local files to s3://aai-590-group2-capstone/eia-nowcast/… (S3 console UI or
 from Studio). They cannot be regenerated:
 
@@ -28,7 +28,7 @@ from Studio). They cannot be regenerated:
     export S3_PREFIX=eia-nowcast
     export AWS_REGION=<instance region>
 
-## 3. Write smoke-test (gate — stop here if it fails)
+## 3. Write smoke-test (gate: stop here if it fails)
     python -c "import boto3,os; boto3.client('s3').put_object(Bucket=os.environ['S3_BUCKET'], Key=os.environ['S3_PREFIX']+'/_smoketest', Body=b'ok'); print('S3 write OK')"
 
 ## 4. Run the runner

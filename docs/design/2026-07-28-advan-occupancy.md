@@ -453,5 +453,5 @@ versioning is enabled with no lifecycle rule so the removal is reversible.
 Discard everything:
 
 ```bash
-cd /Users/Steve3/Projects/personal/capstone/su26-aai590-group2 && git checkout main && git branch -D feature/advan-occupancy-hourly
+git checkout main && git branch -D feature/advan-occupancy-hourly
 ```

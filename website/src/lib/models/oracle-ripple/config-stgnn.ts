@@ -20,7 +20,7 @@ import { oracleRippleConfig } from './config';
    Framing discipline (docs/PIPELINE.md): Tier 1 is the benchmark and the graph
    did NOT improve accuracy; the two tiers are not yet scored on a common basis,
    so no MAE appears on the site. The toggle shows where two differently
-   structured models DISAGREE, which is the honest reason it exists. */
+   structured models DISAGREE, which is why it exists. */
 export const oracleRippleStgnnConfig: ModelConfig = {
   ...oracleRippleConfig,
   id: 'oracle-ripple-stgnn',

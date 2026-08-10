@@ -4,7 +4,7 @@ Source: https://statsapi.mlb.com/api/v1/schedule  (public endpoint, NO key requi
 Provides the *treatment* for the nowcast: which days had a home game, and the exact
 first-pitch time. BART OD is in LOCAL (Pacific) time, so we convert the API's UTC
 gameDate to America/Los_Angeles and expose both the local game date and first-pitch
-hour — the alignment key for the event-day analysis.
+hour, the alignment key for the event-day analysis.
 
 Corpus venue: San Francisco Giants (teamId=137), Oracle Park.
 """
@@ -28,12 +28,12 @@ def fetch_home_schedule(
     """Return one row per home game for a team+season.
 
     Contract: columns
-        game_date       (pl.Date)   — LOCAL (Pacific) calendar date of first pitch
-        first_pitch_hour(Int8)      — LOCAL hour 0-23 of first pitch
-        game_pk         (Int64)     — MLB game id (join key for attendance later)
+        game_date       (pl.Date)   : LOCAL (Pacific) calendar date of first pitch
+        first_pitch_hour(Int8)      : LOCAL hour 0-23 of first pitch
+        game_pk         (Int64)     : MLB game id (join key for attendance later)
         opponent        (str)
         venue           (str)
-        day_night       (str)       — 'day' | 'night' (local first pitch < 17:00 => day)
+        day_night       (str)       : 'day' | 'night' (local first pitch < 17:00 => day)
     Home games only (team is the home side). Native/authoritative; no key.
     """
     params = {
@@ -51,7 +51,7 @@ def fetch_home_schedule(
     for day in payload.get("dates", []):
         for g in day.get("games", []):
             if g["teams"]["home"]["team"]["id"] != team_id:
-                continue  # away game — not a treatment day for this venue
+                continue  # away game, not a treatment day for this venue
             # gameDate is ISO-8601 UTC (e.g. 2024-04-09T01:45:00Z). Convert to Pacific.
             utc = pl.Series([g["gameDate"]]).str.to_datetime("%Y-%m-%dT%H:%M:%SZ", time_zone="UTC")
             local = utc.dt.convert_time_zone("America/Los_Angeles")[0]

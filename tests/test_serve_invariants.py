@@ -487,7 +487,7 @@ def test_stgnn_manifest_contract():
     assert man["cf_source"] == "grid"
     assert man["n_rows"] == man["n_cells"] * man["n_dates"] * (
         man["evening_hours"][1] - man["evening_hours"][0] + 1)
-    # date 0 has no convolution context, so the honest window starts a day late
+    # date 0 has no convolution context, so the window starts a day late
     assert man["serve_window"][0] == "2023-01-03"
     assert "t_index_policy" in man and "clamped" in man["t_index_policy"]
 

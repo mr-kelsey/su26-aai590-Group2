@@ -3,11 +3,53 @@
 This project is a part of the AAI-590 course in the Applied Artificial Intelligence Program at the University of San Diego (USD).
 
 #### Installation
-You should add instructions on how this project is to be used, installed, run, edited in others’ machine.
- 
+
+The pipeline is Python, managed with uv.
+
+    git clone https://github.com/venue-economics/su26-aai590-group2.git
+    cd su26-aai590-group2
+    uv sync --extra model --extra dev --extra charts
+    cp .env.example .env
+    make test
+
+The tests need no credentials: 60 run green on a fresh clone and 32 skip cleanly
+because they check invariants on data artifacts (parquet panels, trained model
+files) that live in S3 rather than in git. `make figures` rebuilds the report
+figures and `make profile` rebuilds the data profile once the data layer is
+configured in `.env`.
+
+The website is an Astro app under `website/`:
+
+    cd website
+    npm install
+    npm run dev
+
+`npm run dev` expects `src/data/pois.json`, which carries licensed Advan data
+and is fetched from S3 at build time (`npm run fetch-data`) rather than
+committed. Without S3 access, the deployed site is the way to see it live.
+
 #### Project Intro/Objective
 
-The main purpose of this project is ________. Describe the goals of the project and potential impacts. Mention the needs/applications of your project clearly. Limit to one/two short paragraph(s). 
+The purpose of this project is to train a spatiotemporal graph neural network to
+predict presence as a function of events in the city of San Francisco. Our goal
+is to let an end user determine the foot traffic expected near their business on
+a specific day, through a front end where they enter an address and a date. The
+event schedule comes from a lookup table assembled from historical and announced
+events spanning 2016 through 2026, with estimated attendance drawn from the
+historical record. Weather enters the model from NOAA's hourly station record,
+with hour-matched climatological averages standing in for dates beyond the
+observed window.
+
+We are seeking to answer two questions: what is an event actually worth to the
+neighborhood around the event? and how does presence ripple outward from a major
+event? To test this, we conduct a series of experiments in which we test whether
+the dataset we compile is suitable for a spatiotemporal graph neural network.
+
+To do so, we establish a naive baseline, and a gradient boosted machine in order
+to determine how a model which is not informed by graph edges performs. We then
+compare a series of graph neural networks with varying edge types, using an
+ablation strategy to determine the effects of the edges, and comparing the
+resulting models to the gradient boosted machine.
 
 #### Partner(s)/Contributor(s)
 
@@ -20,9 +62,9 @@ The main purpose of this project is ________. Describe the goals of the project 
 * Machine Learning
 * Deep Learning
 * Data Visualization
-* Cloud Computing 
+* Cloud Computing
 * Graph Neural Networks
-* Temporal Dissaggregation
+* Temporal Disaggregation
 
 #### Technologies
 * Python
@@ -33,10 +75,39 @@ The main purpose of this project is ________. Describe the goals of the project 
 * Claude Code
 
 #### Project Description
-Discuss the details of project overview. Description your selected dataset, such as data source, number of variables, size of dataset, etc. Include data dictionary, if available.  Provide questions and hypothesis that you are exploring. What specific data analysis, visualization, and modeling work are you using to solve the problem? What roadblocks and challenges are you facing? etc. 
+
+We compiled a dataset from a variety of private and public sources: anonymized,
+aggregated foot traffic for 17,826 San Francisco points of interest purchased
+through Advan (2020 through mid-2026, about 154.5M POI-hours), BART hourly
+station arrivals, the Giants' home schedule and attendance, competing-event
+calendars, NOAA hourly weather, and California tax receipts as the dollar
+anchor. The data lands in a bronze/silver/gold medallion layout on S3 and is
+queried locally with DuckDB; the modeling panel and its schema are documented in
+`schemas/` and `docs/`.
+
+To measure economic impact at neighborhood grain we divided the city in two
+ways: a series of concentric rings around Oracle Park, and a citywide grid of
+452 cells of 250m in which points of interest are grouped into their containing
+cell. Both models are counterfactuals trained on event-free hours only, so the
+residual on a game hour reads as the event's effect rather than a fitted
+pattern. Effects are estimated as difference-in-differences with day-clustered
+bootstrap inference, checked against a second venue in a crossover design, and
+converted to dollars by temporally disaggregating quarterly tax receipts to
+daily grain.
+
+Roadblocks worth naming: the vendor foot-traffic panel thins across the window,
+which inflates naive year-over-year comparisons and forced the effect estimates
+onto the dense years; presence is not people and people are not dollars, so
+every conversion factor is calibrated against an anchor rather than assumed; and
+the graph structure turned out not to be identifiable at this sample size,
+which we report as a finding rather than tuning around it.
 
 #### License
 GNU GENERAL PUBLIC LICENSE Version 3
 
 #### Acknowledgments
-You can mention and thank your professors and those who technically helped you during the project. 
+
+Thanks to our professors in the USD Applied Artificial Intelligence program for
+their guidance through the capstone, and to the maintainers of the public data
+this project stands on: BART's ridership reports, the CDTFA, Opportunity
+Insights, and NOAA.

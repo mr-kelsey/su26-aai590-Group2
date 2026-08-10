@@ -1,5 +1,10 @@
 # Task 01 — First slice: wastewater flow residual for one facility + one event
 
+> **Status:** this spec is the original zero-credential plan. The executed Task 01
+> pivoted to the BART/Oracle Park arrival study instead (see `tasks/01_findings.md`),
+> and the wastewater ingest modules were retired without being built.
+
+
 **Goal:** prove the ingest → land → query → residual loop end-to-end, with **zero
 credentials**, and see whether a weather-adjusted flow residual actually moves on a
 known event day. This is the smallest thing that exercises the whole spine.

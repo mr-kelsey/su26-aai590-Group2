@@ -1,4 +1,5 @@
 """Drift-corrected game-day effect estimation over the full window.
+Course element: Model/Pipeline Analysis and Discussion.
 
 We made three choices in setting this up.
 

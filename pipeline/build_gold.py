@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """
+Course element: Model/Pipeline Design and Building.
+
 build_gold.py - build the GOLD layer (model-ready answers) from SILVER.
 
 SCAFFOLD (2026-07-18): steps 1-3 work end to end; steps 4-5 are documented

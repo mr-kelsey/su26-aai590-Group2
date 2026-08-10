@@ -102,6 +102,40 @@ every conversion factor is calibrated against an anchor rather than assumed; and
 the graph structure turned out not to be identifiable at this sample size,
 which we report as a finding rather than tuning around it.
 
+
+#### Repository guide
+
+Where each course element lives. The mapped modules also carry a
+`Course element:` line at the top of their docstring, and `deliverables/`
+holds a PDF of every file in this table plus both notebooks.
+
+| Course element | Where it lives |
+|---|---|
+| Data Cleaning | `pipeline/build_silver.py` (Advan bronze to silver), `src/eia_pipeline/ingest/` (BART, CDTFA, MLB, OI, Advan landings), `src/eia_pipeline/transform/spatial_units.py` and `panel.py` (grid and panel assembly) |
+| Exploratory Data Analysis | `notebooks/advan_by_the_hour.ipynb`, `src/eia_pipeline/eda/` (inventory, profile, charts), `docs/04_data_exploration.md`, `docs/07_data_profile.md` |
+| Model/Pipeline Design and Building | `pipeline/build_gold.py` (gold spine), `src/eia_pipeline/transform/features.py` and `graph.py` (features and edge structures), `src/eia_pipeline/serve/` (deployment layer) |
+| Model Training | `notebooks/model_gnn.ipynb`, `src/eia_pipeline/nowcast/models/tier1_gbm.py`, `src/eia_pipeline/nowcast/models/tier2_stgnn.py` |
+| Model Optimization | `scripts/run_ablation_seeds.py` (edge ablation across seeds), the feature ablation and early-stopping logic inside the two model modules |
+| Model/Pipeline Analysis and Discussion | `src/eia_pipeline/nowcast/effects.py` (difference-in-differences), `tier3_venue.py` (crossover check), `game_dollars.py` (dollar conversion), `docs/PIPELINE.md`, `docs/reports/model_report.html` and the twelve figures |
+
+Layout of the repository:
+
+| Path | What is in it |
+|---|---|
+| `README.md`, `LICENSE` | This file; GPL-3 |
+| `Makefile`, `pyproject.toml`, `uv.lock`, `.env.example` | Environment, targets (`setup`, `test`, `lint`, `figures`, `profile`, `config`), configuration template |
+| `config/sources.yaml` | Machine-readable registry of every data source with license and status |
+| `schemas/` | The panel schema and the venue-geography crosswalk |
+| `pipeline/` | The medallion builders: `build_silver.py`, `build_gold.py`, and their README |
+| `src/eia_pipeline/` | The Python package: `ingest/` (source landings), `transform/` (grid, panel, features, graph), `eda/` (inventory, profile, charts), `calibrate/` (BART attendance, spend velocity), `nowcast/` (models, effects, dollars), `serve/` (SageMaker deployment and 2026 serving spine), `settings.py`, `io.py`, `run_all.py` |
+| `scripts/` | Runnable entry points for the ablations and tier comparison |
+| `tests/` | 92 tests; 60 run without data, 32 verify invariants on data artifacts and skip without them |
+| `notebooks/` | The two analysis notebooks, committed with outputs |
+| `deliverables/` | PDF renderings of the core notebooks and scripts (see `deliverables/README.md`) |
+| `docs/` | The numbered project docs (overview, acquisition, modeling, decisions log, exploration, access, runbook, data profile), `PIPELINE.md` (the end-to-end map), and `reports/` (model report and figures) |
+| `tasks/` | The scoped first task and its findings, kept as the project record |
+| `website/` | The Astro front end: address and date in, banded foot-traffic forecast out, calling the deployed model |
+
 #### License
 GNU GENERAL PUBLIC LICENSE Version 3
 

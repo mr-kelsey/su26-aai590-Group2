@@ -1,4 +1,5 @@
 """Citywide SF presence from RAW Advan weekly patterns (bronze layer).
+Course element: Data Cleaning.
 
 Why this exists when `silver/occupancy_poi_hour` already has hourly presence:
 silver is capped at 5km from Oracle Park (12,095 POIs) and starts 2023. Bronze

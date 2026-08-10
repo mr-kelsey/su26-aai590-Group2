@@ -36,14 +36,14 @@ model/spec promotion gate). Agent-loop experiment variants should publish to
 experiments/<run-id>/ instead, never straight to gold/.
 
 Run (Steve's machine):
-  cd /Users/Steve3/Projects/personal/capstone/su26-aai590-group2 && \
-    /Users/Steve3/Projects/personal/capstone/notebooks/.venv/bin/python \
+  cd <repo root> && \
+    python \
     pipeline/build_gold.py \
-    --silver /Users/Steve3/Projects/personal/capstone/silver \
-    --out /Users/Steve3/Projects/personal/capstone/gold
+    --silver <workdir>/silver \
+    --out <workdir>/gold
 
 Publish AFTER team promotion (gold is derived: --delete):
-  aws s3 sync /Users/Steve3/Projects/personal/capstone/gold \
+  aws s3 sync <workdir>/gold \
     s3://aai-590-group2-capstone/gold --delete --region us-east-2
 
 Dependencies: duckdb only.

@@ -12,7 +12,7 @@ a few edge POIs; true-up against cell_dim.parquet when the endpoint ships
 (docs/PLUG-IN-ENDPOINT.md).
 
 Run (needs duckdb; use the capstone notebooks venv):
-  cd /Users/Steve3/Projects/hyperfocus/venue-economics && \
+  cd website && \
   /Users/Steve3/Projects/personal/capstone/notebooks/.venv/bin/python scripts/build-cells.py
 """
 import json
@@ -24,7 +24,7 @@ import duckdb
 
 ADVAN_GLOB = os.environ.get(
     "ADVAN_GLOB",
-    "/Users/Steve3/Projects/personal/capstone/S3/advan_weekly_patterns/*.parquet",
+    "S3/advan_weekly_patterns/*.parquet",
 )
 OUT = Path(__file__).resolve().parents[1] / "src" / "data" / "cells.json"
 

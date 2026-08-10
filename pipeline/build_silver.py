@@ -34,14 +34,14 @@ Full rebuild every run; no incremental state. Same bronze in, same silver out.
 QA gates fail the build loudly rather than let a wrong panel through.
 
 Run (Steve's machine, local bronze staging, ~minutes):
-  cd /Users/Steve3/Projects/personal/capstone/su26-aai590-group2 && \
-    /Users/Steve3/Projects/personal/capstone/notebooks/.venv/bin/python \
+  cd <repo root> && \
+    python \
     pipeline/build_silver.py \
-    --bronze /Users/Steve3/Projects/personal/capstone/S3 \
-    --out /Users/Steve3/Projects/personal/capstone/silver
+    --bronze <workdir>/S3 \
+    --out <workdir>/silver
 
 Then publish (bronze never uses --delete; silver ALWAYS does - it is derived):
-  aws s3 sync /Users/Steve3/Projects/personal/capstone/silver \
+  aws s3 sync <workdir>/silver \
     s3://aai-590-group2-capstone/silver --delete --region us-east-2
 
 Anyone else: point --bronze at s3://aai-590-group2-capstone/bronze (needs AWS

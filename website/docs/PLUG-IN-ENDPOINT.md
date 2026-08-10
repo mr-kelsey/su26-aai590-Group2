@@ -88,11 +88,11 @@ from the packaged handlers, not hand-written. Re-record them after any change to
 a handler or its artifacts:
 
 ```bash
-cd /Users/Steve3/Projects/personal/capstone/su26-aai590-group2 && uv run python -m eia_pipeline.serve.smoke --write-fixtures website/src/lib/models/__tests__/fixtures
+uv run python -m eia_pipeline.serve.smoke --write-fixtures website/src/lib/models/__tests__/fixtures
 ```
 
 ```bash
-cd /Users/Steve3/Projects/personal/capstone/su26-aai590-group2 && uv run python -m eia_pipeline.serve.smoke --model oracle-ripple-stgnn --write-fixtures website/src/lib/models/__tests__/fixtures
+uv run python -m eia_pipeline.serve.smoke --model oracle-ripple-stgnn --write-fixtures website/src/lib/models/__tests__/fixtures
 ```
 
 ## Verifying without a deployed endpoint

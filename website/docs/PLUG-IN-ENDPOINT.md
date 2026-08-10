@@ -55,7 +55,7 @@ composed result, so the adapter only renames and validates.
 6. **Simulator fate.** KEPT, config-gated, no automatic runtime fallback. The
    simulator speaks visits at a 410%-anchored core band and the live model speaks
    visitor-hours at roughly 50%, so a silent fallback would change both the unit
-   and the magnitude under an unchanged layout. A 503 is more honest;
+   and the magnitude under an unchanged layout. A 503 is the safer response;
    `ORACLE_FORCE_SIMULATED=1` is the deliberate manual override.
 
 ## Error taxonomy

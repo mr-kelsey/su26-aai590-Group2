@@ -3,8 +3,8 @@
 Doctrine rung 1 (docs/02): distribute a slow, trustworthy dollar total (CDTFA quarterly
 taxable sales) across days so the daily values (a) SUM EXACTLY to each quarter and (b)
 follow a daily presence indicator's shape. The exact sum-back to the tax truth is the
-honest anchor; everything *within* a quarter is principled interpolation with real
-uncertainty (Chow-Lin returns per-day standard errors — report bands, not points).
+exact anchor; everything *within* a quarter is principled interpolation with real
+uncertainty (Chow-Lin returns per-day standard errors; report bands, not points).
 
 Off-the-shelf tools (`tempdisagg`, statsmodels) assume clean integer frequency ratios and
 silently mishandle the IRREGULAR quarter->day ratio (90/91/92 days). We therefore build an

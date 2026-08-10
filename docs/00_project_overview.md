@@ -1,4 +1,4 @@
-# 00 — Project Overview
+# 00. Project Overview
 
 ## The problem
 Incumbent economic-impact tools (IMPLAN, RIMS II) are expensive and slow. We are
@@ -30,7 +30,7 @@ county-quarter and lag 6 months to 2+ years; TOT is annual (centralized) or mont
 estimate from a quarterly dollar truth + daily indicators is exactly the
 **mixed-frequency nowcasting / temporal disaggregation** problem that central banks
 solve to estimate GDP before it is published. Framing our task this way is the
-methodological contribution, not a workaround. See `02_modeling_and_nowcasting.md`.
+methodological contribution. See `02_modeling_and_nowcasting.md`.
 
 ## What "presence" we can actually get (summary; full detail in 01)
 - **Transit:** BART hourly origin-destination exits (excellent, Bay Area only).
@@ -38,13 +38,13 @@ methodological contribution, not a workaround. See `02_modeling_and_nowcasting.m
   (Bay Area) and District 7 (LA). Regional inflow, not last-mile.
 - **Wastewater:** treatment-plant influent/effluent flow (eSMR), weather-adjusted
   residual → net imported visitors. Best in small sewersheds (Tier-3 towns).
-- **Satellite:** lot-fill index from Sentinel-2 (free) — only for isolated-lot,
+- **Satellite:** lot-fill index from Sentinel-2 (free), only for isolated-lot,
   daytime, recurring venues. Cannot count individual cars on free imagery.
 - **Anticipation:** Wikipedia pageviews, ticket pricing (SeatGeek/Ticketmaster).
 - **Lodging (near-dollar):** AirDNA revenue (daily), TOT (monthly/annual).
 
 ## The identification insight (carried from AAI-540)
-Event lift is only identifiable **within** a place, not cross-sectionally — between-
+Event lift is only identifiable **within** a place, not cross-sectionally; between-
 county level variation swamps it. Aggregate proxies (flow, transit, spend) only move
 for **net-imported** units (out-of-area visitors), not locals relocating within the
 area. That is a feature: visitors are precisely the imported money we want. It also

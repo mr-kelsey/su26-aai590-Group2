@@ -5,10 +5,10 @@ above the same-day-of-week baseline, in the pre-game window?
 
 Framing (presence != people):
   - EMBR (Embarcadero) is Oracle Park's nearest BART, but a *transfer* mode in a dense
-    downtown — arrivals are commute-dominated. So we do NOT compare raw levels; we
+    downtown; arrivals are commute-dominated. So we do NOT compare raw levels; we
     difference each game against the mean of NON-game days sharing its day-of-week,
     over the SAME clock hours, then sum the game's pre-game window.
-  - The result is *net BART arrivals in the pre-game window attributable to the game* —
+  - The result is *net BART arrivals in the pre-game window attributable to the game*:
     a partial proxy, a fraction of the ~40k gate, not gross attendance.
 """
 from __future__ import annotations

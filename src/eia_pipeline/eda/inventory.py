@@ -3,7 +3,7 @@
 Discovery-first EDA: enumerate every object under the top-level `bronze/ silver/ gold/`
 prefixes, then profile each Parquet table *in place* over `s3://` (schema, row count,
 per-column null rate, and the min/max of any date/timestamp column). We land the
-SUMMARY tables + a markdown report to `data/eda/` — never the raw layer data itself.
+SUMMARY tables + a markdown report to `data/eda/`, never the raw layer data itself.
 
 Why top-level prefixes bypass settings.s3_prefix: the medallion layers live at the
 bucket ROOT (s3://<bucket>/bronze/…), not under the legacy `eia-nowcast/` prefix that
@@ -11,14 +11,14 @@ bucket ROOT (s3://<bucket>/bronze/…), not under the legacy `eia-nowcast/` pref
 profiling builds `s3://<bucket>/<key>` URIs from the raw key.
 
 Two profiling depths:
-  - run_fast()  DEFAULT — dataset grain, Parquet FOOTERS only (row counts + schema).
+  - run_fast()  DEFAULT: dataset grain, Parquet FOOTERS only (row counts + schema).
                 Finishes in seconds, can't OOM. Use this over big buckets (the Advan
                 part-file datasets have hundreds of multi-MB files).
-  - run()       DEEP — per-file null rates + date ranges (full column scans). Only for
+  - run()       DEEP: per-file null rates + date ranges (full column scans). Only for
                 small single-file tables; pathological over many part-files.
 
 Run inside SageMaker Studio (the execution role reaches the bucket; laptop boto3 does
-not — see docs/06_aws_studio_runbook.md):
+not; see docs/06_aws_studio_runbook.md):
 
     python -m eia_pipeline.eda.inventory              # fast dataset-grain (default)
     python -m eia_pipeline.eda.inventory --to-s3      # + mirror to gold/_eda/
@@ -55,7 +55,7 @@ def _uri(bucket: str, key: str) -> str:
 def _dataset_key(key: str) -> str:
     """Collapse a Parquet object key to its logical DATASET.
 
-    A depth-2 key (`layer/table.parquet`) is a standalone table — returned as-is.
+    A depth-2 key (`layer/table.parquet`) is a standalone table, returned as-is.
     A deeper key (`layer/subdir/…/part.parquet`) belongs to a multi-file dataset
     keyed by `layer/subdir` (e.g. every `silver/advan_hourly/<week>.parquet` rolls
     up to `silver/advan_hourly`). This is what lets the fast profiler treat hundreds
@@ -68,7 +68,7 @@ def _dataset_key(key: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 1. Inventory — cheap, boto3, no httpfs secret needed
+# 1. Inventory: cheap, boto3, no httpfs secret needed
 # --------------------------------------------------------------------------- #
 def inventory(layers: tuple[str, ...] = LAYERS, bucket: str | None = None) -> pl.DataFrame:
     """One row per S3 object across the given layers.
@@ -78,7 +78,7 @@ def inventory(layers: tuple[str, ...] = LAYERS, bucket: str | None = None) -> pl
     """
     bucket = bucket or settings.s3_bucket
     if not bucket:
-        raise RuntimeError("S3_BUCKET not set — see .env.example")
+        raise RuntimeError("S3_BUCKET not set; see .env.example")
 
     rows: list[dict] = []
     for layer in layers:
@@ -114,7 +114,7 @@ def inventory(layers: tuple[str, ...] = LAYERS, bucket: str | None = None) -> pl
 
 
 # --------------------------------------------------------------------------- #
-# 2. Profile — DuckDB in place over s3://
+# 2. Profile: DuckDB in place over s3://
 # --------------------------------------------------------------------------- #
 def profile_parquet(uri: str, con) -> dict:
     """Profile a single Parquet dataset at `uri` (an `s3://…` object or local path)
@@ -176,7 +176,7 @@ def profile_parquet(uri: str, con) -> dict:
             out["date_col"] = date_col
             out["date_min"] = str(mm["lo"][0]) if mm["lo"][0] is not None else None
             out["date_max"] = str(mm["hi"][0]) if mm["hi"][0] is not None else None
-    except Exception as e:  # noqa: BLE001 — deliberately per-object soft failure
+    except Exception as e:  # noqa: BLE001: deliberately per-object soft failure
         out["error"] = f"{type(e).__name__}: {e}"
     return out
 
@@ -202,14 +202,14 @@ def profile_all(inv_df: pl.DataFrame, bucket: str | None = None) -> tuple[pl.Dat
     """Profile every `.parquet` object in the inventory.
 
     Returns (table_profile, column_profile):
-      table_profile — one row per object: layer, key, n_rows, n_cols, date_col,
+      table_profile: one row per object: layer, key, n_rows, n_cols, date_col,
                       date_min, date_max, size_mb, status ('ok' | 'skipped' | 'error').
-      column_profile — one row per (key, column): layer, key, column, dtype, n_null,
+      column_profile: one row per (key, column): layer, key, column, dtype, n_null,
                        null_rate. Only for successfully-profiled Parquet objects.
     """
     bucket = bucket or settings.s3_bucket
     if not bucket:
-        raise RuntimeError("S3_BUCKET not set — see .env.example")
+        raise RuntimeError("S3_BUCKET not set; see .env.example")
 
     if inv_df.is_empty():
         return _empty_table_profile(), _empty_column_profile()
@@ -272,13 +272,13 @@ def _empty_column_profile() -> pl.DataFrame:
 
 
 # --------------------------------------------------------------------------- #
-# 2b. Fast profile — dataset grain, Parquet FOOTERS only (no column scan)
+# 2b. Fast profile: dataset grain, Parquet FOOTERS only (no column scan)
 # --------------------------------------------------------------------------- #
 def profile_fast(inv_df: pl.DataFrame, bucket: str | None = None) -> pl.DataFrame:
     """Profile the medallion at DATASET grain reading only Parquet metadata.
 
     Unlike `profile_all` (which scans every column of every file for null rates and
-    date ranges — pathologically slow and memory-heavy over hundreds of S3 part-files),
+    date ranges, pathologically slow and memory-heavy over hundreds of S3 part-files),
     this reads each file's FOOTER only: row counts from `parquet_file_metadata`, schema
     width from a `DESCRIBE` on one representative file. No column data crosses the wire,
     so a full run finishes in seconds and can't OOM the instance.
@@ -288,7 +288,7 @@ def profile_fast(inv_df: pl.DataFrame, bucket: str | None = None) -> pl.DataFram
     """
     bucket = bucket or settings.s3_bucket
     if not bucket:
-        raise RuntimeError("S3_BUCKET not set — see .env.example")
+        raise RuntimeError("S3_BUCKET not set; see .env.example")
 
     pq = inv_df.filter(pl.col("ext") == "parquet") if not inv_df.is_empty() else inv_df
     if pq.is_empty():
@@ -320,7 +320,7 @@ def profile_fast(inv_df: pl.DataFrame, bucket: str | None = None) -> pl.DataFram
             rec["n_rows"] = int(nr) if nr is not None else None
             desc = con.sql(f"DESCRIBE SELECT * FROM read_parquet('{uris[0]}')").pl()
             rec["n_cols"] = desc.height
-        except Exception as e:  # noqa: BLE001 — per-dataset soft failure
+        except Exception as e:  # noqa: BLE001: per-dataset soft failure
             rec["status"] = "error"
             rec["note"] = f"{type(e).__name__}: {e}"
         rows.append(rec)
@@ -342,7 +342,7 @@ def render_report_fast(inv_df: pl.DataFrame, ds_df: pl.DataFrame, bucket: str) -
     """Dataset-grain markdown report (companion to the fast profiler)."""
     total_mb = inv_df["size_bytes"].sum() / 1_048_576 if not inv_df.is_empty() else 0
     lines: list[str] = [
-        "# EDA — S3 medallion inventory (dataset grain, metadata-only)",
+        "# EDA: S3 medallion inventory (dataset grain, metadata-only)",
         "",
         f"- **Bucket:** `s3://{bucket}/`",
         f"- **Objects:** {inv_df.height} · **datasets:** {ds_df.height} · {total_mb:.1f} MB total",
@@ -373,7 +373,7 @@ def render_report_fast(inv_df: pl.DataFrame, ds_df: pl.DataFrame, bucket: str) -
 def render_report(inv_df: pl.DataFrame, table_df: pl.DataFrame, bucket: str) -> str:
     """Render a human-readable markdown summary grouped by layer."""
     lines: list[str] = [
-        "# EDA — S3 medallion inventory & profile",
+        "# EDA: S3 medallion inventory & profile",
         "",
         f"- **Bucket:** `s3://{bucket}/`",
         f"- **Layers:** {', '.join(LAYERS)} (top-level prefixes)",
@@ -432,7 +432,7 @@ def run(
     (inventory, table_profile, column_profile)."""
     bucket = bucket or settings.s3_bucket
     if not bucket:
-        raise RuntimeError("S3_BUCKET not set — see .env.example")
+        raise RuntimeError("S3_BUCKET not set; see .env.example")
 
     inv = inventory(layers=layers, bucket=bucket)
     if verbose:
@@ -478,11 +478,11 @@ def run_fast(
     verbose: bool = True,
 ) -> tuple[pl.DataFrame, pl.DataFrame]:
     """Inventory -> dataset-grain metadata profile -> land + report. Returns
-    (inventory, dataset_profile). Footer-only, so it finishes in seconds and can't OOM
-    — the safe default over big buckets (e.g. the Advan part-file datasets)."""
+    (inventory, dataset_profile). Footer-only, so it finishes in seconds and can't OOM;
+    the safe default over big buckets (e.g. the Advan part-file datasets)."""
     bucket = bucket or settings.s3_bucket
     if not bucket:
-        raise RuntimeError("S3_BUCKET not set — see .env.example")
+        raise RuntimeError("S3_BUCKET not set; see .env.example")
 
     inv = inventory(layers=layers, bucket=bucket)
     ds = profile_fast(inv, bucket=bucket)

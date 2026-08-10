@@ -1,8 +1,8 @@
-"""Opportunity Insights Economic Tracker — Affinity consumer card spend (build-now).
+"""Opportunity Insights Economic Tracker: Affinity consumer card spend (build-now).
 Source: https://github.com/OpportunityInsights/EconomicTracker  (public, cite provider)
 
 County-level file gives TOTAL card spend as a fractional deviation from a Jan-2020
-baseline (`spend_all`; e.g. 0.044 = +4.4% vs baseline) — an index, NOT dollars, and no
+baseline (`spend_all`; e.g. 0.044 = +4.4% vs baseline); an index, NOT dollars, and no
 category split at county grain. It supplies the high-frequency *shape/lift*; absolute
 dollars come from CDTFA (see calibrate/spend_velocity.py).
 

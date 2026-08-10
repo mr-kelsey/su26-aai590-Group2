@@ -1,14 +1,14 @@
-# Task 01 findings — BART pre-game arrival uplift at Oracle Park (EMBR)
+# Task 01 findings: BART pre-game arrival uplift at Oracle Park (EMBR)
 
 **Status: GREEN.** The ingest → land → query → event-day difference loop runs end to end,
 keyless, and returns a clear positive signal.
 
 ## What was built
-- `ingest/bart.py` — BART hourly OD (`date-hour-soo-dest-YYYY.csv.gz`, ~8.9M rows/yr) +
+- `ingest/bart.py`: BART hourly OD (`date-hour-soo-dest-YYYY.csv.gz`, ~8.9M rows/yr) +
   keyless GTFS station-code lookup. Native trip counts, Parquet-landed.
-- `ingest/mlb.py` — MLB Stats API event catalog (keyless). Giants home games with
+- `ingest/mlb.py`: MLB Stats API event catalog (keyless). Giants home games with
   first-pitch time converted UTC → America/Los_Angeles to align with BART's local time.
-- `transform/event_study.py` — per-game arrival uplift vs same-day-of-week non-game
+- `transform/event_study.py`: per-game arrival uplift vs same-day-of-week non-game
   baseline over the pre-game window.
 
 ## Method
@@ -30,17 +30,17 @@ Ranking is face-valid: largest uplifts are the **A's Bay Bridge series** and
 **Dodgers / Padres / Pirates** (marquee draws); smallest are midweek
 **Nationals / Brewers / Diamondbacks**.
 
-## Honest caveats (these define the next steps, not footnotes)
+## Caveats
 1. **EMBR is a transfer mode, not the front door.** ~1,118 net arrivals against a
    ~30–40k gate ⇒ BART-via-EMBR sees only ~3% of attendance. This is *presence, a
-   partial one* — never mistake it for the crowd. The front-door mode is **Muni Metro
+   partial one*; never mistake it for the crowd. The front-door mode is **Muni Metro
    (N/T lines)** → the required fast-follow ingester.
 2. **Night games only.** Day games (first pitch 12–14h) overlap the midday/commute
    pattern and need a different window; excluded from this v1.
 3. **Single station.** MONT (Montgomery) is the other plausible downtown transfer point;
    adding it would widen coverage.
 4. **Baseline contamination.** "Non-game" weekdays may include other downtown events
-   (concerts, conventions), which would *understate* true uplift — the signal is a
+   (concerts, conventions), which would *understate* true uplift, so the signal is a
    conservative floor.
 5. Not weather- or holiday-adjusted yet.
 
@@ -56,7 +56,7 @@ per_game, summary = bart_arrival_uplift(od, sch, station="EMBR")
 
 ## Follow-up measurements (2026-07-01)
 
-### Attendance calibration — DONE (first Stage-D coefficient)
+### Attendance calibration: DONE (first Stage-D coefficient)
 `calibrate/bart_attendance.py`. Joined the 46-game uplift to MLB gate attendance
 (keyless, `hydrate=gameInfo`).
 
@@ -68,26 +68,26 @@ per_game, summary = bart_arrival_uplift(od, sch, station="EMBR")
 | mean / median capture rate | **3.49% / 3.46%** of the gate |
 
 Read: BART-at-EMBR captures ~3.5% of Oracle Park attendance, and that capture scales
-with the gate (r≈0.69). This is the quantified "transfer mode" caveat — the number the
+with the gate (r≈0.69). This is the quantified "transfer mode" caveat, the number the
 nowcast needs, and the reason a front-door signal is still wanted. (Negative intercept:
-at low attendance the same-DOW baseline slightly over-subtracts — revisit with a
+at low attendance the same-DOW baseline slightly over-subtracts; revisit with a
 first-pitch-relative baseline.)
 
 > **SUPERSEDED 2026-07-09 — Muni scrapped (see docs/03 D12). The Muni ingester, capture job, and ops/ files referenced below were removed; this section is retained as a historical record only.**
 
-### Muni front-door signal — NOT AVAILABLE keyless for 2024 (documented, not a dead end)
+### Muni front-door signal: NOT AVAILABLE keyless for 2024 (documented)
 Investigated DataSF + 511 thoroughly:
 - No queryable historical **stop-hour** Muni boardings dataset (only route/week
   aggregates; the one APC raw dataset `im6q-3pc9`, Jul–Dec 2021, is a non-queryable file
   blob).
-- 511.org is **real-time GTFS-RT only** — no archive.
+- 511.org is **real-time GTFS-RT only**, with no archive.
 
 ⇒ Muni is a **forward-capture** signal (poll 511 for future games) or a direct SFMTA APC
-request. **Do not re-hunt a keyless 2024 backfill — it does not exist.**
+request. **Do not re-hunt a keyless 2024 backfill; it does not exist.**
 
 **BUILT + verified live (511 token now in `.env`):** `ingest/muni.py` polls the gate
 stops (King & 2nd, N/T platforms 15234–15237) and returns per-vehicle **Occupancy**
-(`seatsAvailable`→`full`, scored 0–4) + arrival predictions. NOT APC boardings — a
+(`seatsAvailable`→`full`, scored 0–4) + arrival predictions. NOT APC boardings, but a
 crowding/throughput proxy. `transform/muni_signal.py` reduces accumulated polls to a
 per-evening gate signal.
 

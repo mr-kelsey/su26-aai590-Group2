@@ -287,7 +287,7 @@ on the rest. That does not weaken it much, because a neighbourhood story predict
 four cells light up whichever days go in, so the argument rests on the pattern across the table. The counterfactual model is still trained on control hours only,
 so no event day at either venue informs it.
 
-The 650.0% is real rather than a glitch. Chase's inner ring is a single cell in newer
+The 650.0% is not a glitch. Chase's inner ring is a single cell in newer
 Mission Bay development where commerce is almost entirely event-driven, whereas
 Oracle Park's surroundings have a busy independent SoMa economy running every night.
 It rests on one cell, so the interval matters more than the point estimate.

@@ -53,7 +53,7 @@ PUBLIC):
 1. The GitHub repo `Jungleislander/venue-economics` is archived (read-only,
    history browsable), with a final commit pointing here.
 2. `scripts/sync-from-team-repo.sh` is deleted from this repo; the interim
-   mirror flow note in `website/CLAUDE.md` is replaced by the section
+   mirror flow note in the working notes is replaced by the section
    "Source of truth and deploy flow".
 3. The local checkout `~/Projects/hyperfocus/venue-economics` on Steve's
    machine is a frozen archive; the working copy is this repo.

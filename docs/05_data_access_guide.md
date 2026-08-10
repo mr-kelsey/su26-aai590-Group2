@@ -166,7 +166,7 @@ Sports-Reference, live OpenTable/Resy scraping, location-broker data (D9).
   local-first; S3 mirroring uses `settings.s3_uri()` once `S3_BUCKET` is set.
 - Query locally with DuckDB/Polars (project convention — no warehouse needed for EDA).
 
-## 6. House rules (from CLAUDE.md — settled)
+## 6. House rules (settled)
 
 1. Register a source in `config/sources.yaml` (license + status) **before** writing
    an ingester.

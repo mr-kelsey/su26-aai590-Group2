@@ -234,3 +234,8 @@ bart_seed_upload.zip
 # tree (node_modules, dist, the licensed Advan-derived pois.json, ...).
 !website/
 !website/**
+
+# local working notes and agent config
+CLAUDE.md
+.claude/
+.superpowers/

@@ -1,7 +1,7 @@
 """IO helpers: land tidy frames to Parquet (local or S3) and query with DuckDB.
 Keep signals in NATIVE units here — conversions happen in calibrate/.
 
-S3 path uses boto3 (the reliable AWS call path here — see CLAUDE.md). Credentials
+S3 path uses boto3, the reliable AWS call path in this stack. Credentials
 come from the profile named in AWS_PROFILE (loaded from .env via settings import)
 or the default boto3 chain; nothing is hardcoded.
 """

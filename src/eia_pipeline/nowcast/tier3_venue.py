@@ -1,4 +1,5 @@
 """Tier 3: held-out-venue generalisation via a crossover design.
+Course element: Model/Pipeline Analysis and Discussion.
 
 With only one venue we cannot separate an event effect from a neighbourhood that behaves differently on summer evenings, so a Mission Bay quirk would get attributed to the ballpark.
 

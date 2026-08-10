@@ -1,4 +1,5 @@
 """Tier 2: spatiotemporal graph network over the 452-cell citywide panel.
+Course element: Model Training and Optimization.
 
 We give this the same information set as Tier 1, meaning the same covariates, the same rolling baselines and the same control-only masking. Tier 2 only adds structure, so predictions are coupled across space by graph convolution and across time by dilated causal convolution. The gap between the two tiers then measures the graph and nothing else.
 

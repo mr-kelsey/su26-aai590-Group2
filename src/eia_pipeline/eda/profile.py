@@ -1,4 +1,5 @@
 """Profile the modelling panel: distributions, missingness, split drift, correlations.
+Course element: Exploratory Data Analysis.
 
 This is the layer underneath `docs/04_data_exploration.md`. That file is a findings log
 and every entry in it answers a modelling question. Nothing in it describes the panel

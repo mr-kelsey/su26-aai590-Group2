@@ -12,7 +12,7 @@ The pipeline is Python, managed with uv.
     cp .env.example .env
     make test
 
-The tests need no credentials: 61 run green on a fresh clone and 31 skip cleanly
+The tests need no credentials: 60 run green on a fresh clone and 32 skip cleanly
 because they check invariants on data artifacts (parquet panels, trained model
 files) that live in S3 rather than in git. `make figures` rebuilds the report
 figures and `make profile` rebuilds the data profile once the data layer is

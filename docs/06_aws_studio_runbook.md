@@ -1,7 +1,7 @@
 # 06 — AWS SageMaker Studio Runbook (round 1: land gold to S3)
 
 Runs the gold layer from inside a Studio instance using its execution role. The
-boto3-from-laptop path is not reliable here (see 05 §6 / CLAUDE.md) — run these steps
+boto3-from-laptop path is not reliable here (see 05 §6); run these steps
 **inside Studio**.
 
 ## 0. One-time seed (irreplaceable BART artifacts — dead host, D11)

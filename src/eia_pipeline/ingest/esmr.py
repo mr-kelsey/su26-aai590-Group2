@@ -24,7 +24,7 @@ def fetch_flow(
     Implementation options:
       - CKAN DataStore SQL API (datastore_search_sql) for a filtered pull, OR
       - download the per-year Parquet and filter locally with DuckDB/Polars
-        (often easier; plays to the local stack). See CLAUDE.md.
+        (often easier; plays to the local stack).
     """
     raise NotImplementedError(
         "Implement eSMR pull (CKAN DataStore API or bulk Parquet + DuckDB filter). "

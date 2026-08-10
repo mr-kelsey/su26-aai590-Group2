@@ -211,7 +211,7 @@ sources:
       venue Oracle Park). Provides exact local first-pitch time (convert gameDate UTC ->
       America/Los_Angeles) needed to align with BART's local-time OD. Attendance is
       available per game via the boxscore endpoint (for later calibration). NOT
-      Sports-Reference (which is ToS-restricted per CLAUDE.md) — this is MLB's own API.
+      Sports-Reference, which is ToS-restricted; this is MLB's own API.
 
   - id: datasf_street_closures
     measures: Permitted temporary street closures -> street fairs/festivals/races near venue

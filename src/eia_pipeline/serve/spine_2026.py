@@ -65,7 +65,7 @@ WEEK_COV = f"read_parquet('{BASE}/cell_week_coverage.parquet')"
 # 2026 US federal holidays, ACTUAL dates not observed-Monday shifts, copied from
 # pipeline/build_silver.py US_FED_HOLIDAYS which is the source of truth. Copied
 # rather than imported on purpose: pipeline/ is a separate bare-pip project and
-# src/CLAUDE.md says the two dependency systems stay unreconciled until someone
+# The two dependency systems stay unreconciled until someone
 # does that deliberately. The repo already duplicates helper blocks the same way.
 HOLIDAYS_2026 = [
     "2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19",

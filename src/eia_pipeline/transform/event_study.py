@@ -3,7 +3,7 @@
 The question: do BART arrivals at a venue's nearest station rise on home-game days,
 above the same-day-of-week baseline, in the pre-game window?
 
-Honest framing (see CLAUDE.md 'presence != people'):
+Framing (presence != people):
   - EMBR (Embarcadero) is Oracle Park's nearest BART, but a *transfer* mode in a dense
     downtown — arrivals are commute-dominated. So we do NOT compare raw levels; we
     difference each game against the mean of NON-game days sharing its day-of-week,

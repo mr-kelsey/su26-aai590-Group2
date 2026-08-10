@@ -5,7 +5,8 @@ fusing high-frequency presence proxies against slow dollar anchors — i.e.
 **nowcasting** daily spend that no source measures directly.
 
 This repo is the data-pipeline layer of the AAI-590 capstone. It is designed to be
-built out **incrementally inside Claude Code**. Start by reading `CLAUDE.md`, then
+built out incrementally: each source and each modeling step lands as a small
+reviewable piece. Start by reading
 `docs/00_project_overview.md`, then run `tasks/01_first_task.md`.
 
 ## Quickstart
@@ -18,7 +19,6 @@ uv run python -c "from eia_pipeline.settings import settings; print(settings.sum
 ## What's here
 | Path | Purpose |
 |------|---------|
-| `CLAUDE.md` | Orientation for the coding agent — read first |
 | `docs/` | Strategy, modeling framework, and the decisions log (with rationale) |
 | `config/sources.yaml` | Machine-readable registry of every data source + status flag |
 | `schemas/` | Target panel schema and the venue↔geography crosswalk |

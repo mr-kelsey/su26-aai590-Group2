@@ -26,7 +26,7 @@ printed on the figures — the table below is the record of what each one is dra
 | 5 | `fig05_distance_decay.png` | Each event moves its own inner ring and not the other venue's; the placebo panels are the check | `data/bronze_sf/tier3_crossover.json` |
 | 6 | `fig06_feature_ablation.png` | Each Tier 1 feature block lowers error; the multi-depth baseline is what takes test MAE below 1.0 | Tier 1 GBM ablation (docs/PIPELINE.md) |
 | 7 | `fig07_edge_ablation_seeds.png` | Seed noise is wider than the gap between edge arms — the graph structure is not identifiable here | `data/bronze_sf/tier2_ablation_seeds.json` |
-| 8 | `fig08_dollars_by_band.png` | $85.5k attributable taxable food spend per game, and which band each dollar comes from | nowcast.game_dollars (docs/PIPELINE.md) |
+| 8 | `fig08_dollars_by_band.png` | $67.8k attributable taxable food spend per game, and which band each dollar comes from | nowcast.game_dollars (docs/PIPELINE.md) |
 | 9 | `fig09_target_distribution.png` | 27.5% zeros and skew 6.2 raw; log1p is why everything is modelled in logs | `eda.profile.target` |
 | 10 | `fig10_missingness.png` | Three quarters of the nulls are the design; what is left is one doubleheader and the weather series | `eda.profile.missingness` |
 | 11 | `fig11_covariate_correlation.png` | Net of hour-of-day the hourly weather series collapse from ~0.15 to ~0.01 — they were the clock | `eda.profile.correlations` |

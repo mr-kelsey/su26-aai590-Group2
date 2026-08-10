@@ -577,19 +577,24 @@ def dollars_by_band() -> Path:
     contributes the most absolute dollars, because there is far more evening trade there.
     Beyond 4km the effect is not distinguishable from zero, and we enter it as zero rather
     than as a noisy point estimate, so our total is a floor.
+
+    The rows come from `nowcast.game_dollars.per_game()` at draw time. An earlier
+    version carried them as literals, and the literals went stale when the effect
+    was rebased onto the dense panel, so this figure quoted a superseded total.
+    Computing here means the figure cannot disagree with the pipeline again.
     """
-    rows = [
-        ("0-500m", 63_945, 19_723, 18_200, 21_300),
-        ("500m-1km", 74_473, 9_601, 8_100, 11_000),
-        ("1-2km", 826_305, 35_583, 26_400, 44_600),
-        ("2-4km", 1_737_271, 20_600, 6_900, 34_100),
-        (">4km", 1_889_233, 0, 0, 0),
-    ]
-    labels = [r[0] for r in rows]
-    attrib = np.array([r[2] for r in rows], dtype=float)
-    lo = np.array([r[3] for r in rows], dtype=float)
-    hi = np.array([r[4] for r in rows], dtype=float)
-    x = np.arange(len(rows))
+    import duckdb
+
+    from ..nowcast.game_dollars import per_game
+
+    # A plain local connection: every input here is a local parquet, and the
+    # S3-wired connection needs credentials this figure does not.
+    r, total = per_game(con=duckdb.connect())
+    labels = r["band"].to_list()
+    attrib = r["incremental"].to_numpy()
+    lo = r["lo"].to_numpy()
+    hi = r["hi"].to_numpy()
+    x = np.arange(len(labels))
 
     fig, ax = plt.subplots(figsize=(9, 4.8))
     colours = [EVENT if a > 0 else "#c9c9c9" for a in attrib]
@@ -612,9 +617,13 @@ def dollars_by_band() -> Path:
     ax.set_ylabel("Attributable evening spend per game ($ thousands)")
     ax.set_xlabel("Distance band from home plate")
     ax.set_ylim(0, 52)
-    ax.set_title("Per-game attributable taxable food spend: $85.5k", loc="left")
+    ax.set_title(
+        f"Per-game attributable taxable food spend: ${total['per_game'] / 1000:,.1f}k",
+        loc="left",
+    )
     ax.annotate(
-        "total $85,507 per game\n95% range $59.6k-$110.9k",
+        f"total ${total['per_game']:,.0f} per game\n"
+        f"95% range ${total['lo'] / 1000:,.1f}k-${total['hi'] / 1000:,.1f}k",
         xy=(0.99, 0.94),
         xycoords="axes fraction",
         ha="right",

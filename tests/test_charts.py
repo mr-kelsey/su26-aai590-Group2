@@ -23,7 +23,9 @@ INPUTS = {
     "distance_decay": "bronze_sf/tier3_crossover.json",
     "feature_ablation": None,  # numbers are literals from the model report
     "edge_ablation_seeds": "bronze_sf/tier2_ablation_seeds.json",
-    "dollars_by_band": None,  # numbers are literals from the model report
+    # computed live via game_dollars.per_game(); this is one of several bronze
+    # files it needs, so absence of the set skips rather than fails
+    "dollars_by_band": "bronze_sf/sf_food_daily_dollars.parquet",
     "target_distribution": "bronze_sf/model_hour.parquet",
     "missingness": "bronze_sf/model_hour.parquet",
     "covariate_correlation": "bronze_sf/model_hour.parquet",

@@ -1,4 +1,5 @@
 """Tier 1: pooled gradient-boosted counterfactual forecaster.
+Course element: Model Training.
 
 This is our measurement model. We train it on non-event hours only and give it no event features, so its residual on an event hour is causally readable. The model has never seen an event and cannot have partially fitted one. It is also the one artifact here with held-out ground truth. Control hours have observed outcomes, so the MAE and RMSE we report on them are real numbers rather than proxies.
 

@@ -1,4 +1,5 @@
 """Render the report figures to PNG.
+Course element: Exploratory Data Analysis.
 
 Every figure reads a file that is already in the repo: `data/gold/*.parquet`,
 `data/bronze_sf/*.parquet`, or an ablation `*.json` written by `scripts/run_*.py`. Nothing

@@ -1,4 +1,5 @@
 """Cell-grain panels: the modelling substrate.
+Course element: Data Cleaning.
 
 We build two panels rather than one because the hourly and daily source arrays are not equally trustworthy. Hourly person-hours drift by about 27% across our window because of a change in how the vendor constructs them, and daily visits do not. We measured this as the total variation between the 2023 and 2025 distributions of activity across cells: 2.9% for daily against 14.4% for hourly.
 

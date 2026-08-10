@@ -5,9 +5,9 @@ we use it for, how to access it, its limits, and the code entry point. Written
 2026-07-04. If a source isn't listed here or in `config/sources.yaml`, register it
 there (with license + status) before writing an ingester.*
 
-> **Credentials note:** this guide contains real tokens/logins (team decision — all
-> free-tier APIs, no billing exposure). Keep the repo private. If a credential stops
-> working, regenerate it and update this doc + your `.env`.
+> **Credentials note:** credential values live in the team `.env`, never in this
+> repo. This guide records where each credential comes from and what it unlocks.
+> If a credential stops working, regenerate it and update your `.env`.
 
 ---
 
@@ -40,8 +40,8 @@ includes trailing `# comments` in the parsed value and silently corrupts it.
 
 | Env var | Source | Value |
 |---|---|---|
-| `PEMS_USERNAME` | pems.dot.ca.gov | `lucasyoung@sandiego.edu` |
-| `PEMS_PASSWORD` | pems.dot.ca.gov | `Cx7g&waterw` |
+| `PEMS_USERNAME` | pems.dot.ca.gov | *(in the team .env, not in git)* |
+| `PEMS_PASSWORD` | pems.dot.ca.gov | *(in the team .env, not in git)* |
 | `CENSUS_API_KEY` | api.census.gov | *(not yet registered — free, instant)* |
 | `NOAA_NCEI_TOKEN` | ncdc.noaa.gov/cdo-web | *(not yet registered — free, instant)* |
 | `SEATGEEK_CLIENT_ID` | platform.seatgeek.com | *(not yet registered)* |

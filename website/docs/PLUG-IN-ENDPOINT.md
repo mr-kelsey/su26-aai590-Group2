@@ -2,7 +2,7 @@
 
 **DONE 2026-08-06, TWO MODELS.** The site calls both tiers behind SageMaker. This
 file is the record of how they are wired, not a to-do list. History and rationale:
-`docs/superpowers/specs/2026-08-04-oracle-ripple-revamp-design.md`.
+the oracle-ripple design notes (local working files).
 
 ## What is wired
 

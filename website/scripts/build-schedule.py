@@ -6,7 +6,7 @@ already fixed upstream). Regular season plus spring/exhibition rows AT the park,
 day/night median of played 2023+ games (meta.medianAttendance).
 
 Run:
-  cd /Users/Steve3/Projects/hyperfocus/venue-economics && \
+  cd website && \
   /Users/Steve3/Projects/personal/capstone/notebooks/.venv/bin/python scripts/build-schedule.py
 """
 import json
@@ -17,7 +17,7 @@ import duckdb
 
 CSV = os.environ.get(
     "MLB_CSV",
-    "/Users/Steve3/Projects/personal/capstone/S3/mlb_giants_schedule/mlb_giants_home_games.csv",
+    "S3/mlb_giants_schedule/mlb_giants_home_games.csv",
 )
 OUT = Path(__file__).resolve().parents[1] / "src" / "data" / "giants-schedule.json"
 
